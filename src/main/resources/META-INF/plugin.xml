@@ -7,7 +7,7 @@
   <depends optional="true" config-file="jsonquery-yaml.xml">org.jetbrains.plugins.yaml</depends>
   <depends optional="true" config-file="jsonquery-mcp.xml">com.intellij.mcpServer</depends>
   <extensions defaultExtensionNs="com.intellij">
-    <fileType name="JsonQuery" language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryFileType" fieldName="INSTANCE" extensions="jqry"/>
+    <fileType name="JsonQuery" language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryFileType" fieldName="INSTANCE" extensions="jqry;jsonquery"/>
     <lang.parserDefinition language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryParserDefinition"/>
     <lang.syntaxHighlighterFactory language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryHighlighterFactory"/>
     <lang.braceMatcher language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryBraceMatcher"/>
