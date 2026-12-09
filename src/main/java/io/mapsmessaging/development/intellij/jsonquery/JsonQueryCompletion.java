@@ -31,9 +31,9 @@ public final class JsonQueryCompletion extends CompletionContributor {
                 if (documentation == null || documentation.signatures().isEmpty()) {
                   item = item.withTypeText("JsonQuery function");
                 } else {
-                  String parameters = String.join(", ", documentation.signatures().get(0));
+                  String signatureParameters = String.join(", ", documentation.signatures().get(0));
                   String overloads = documentation.signatures().size() > 1 ? " (+" + (documentation.signatures().size() - 1) + " overloads)" : "";
-                  item = item.withTailText("(" + parameters + ")" + overloads, true).withTypeText(documentation.returnType());
+                  item = item.withTailText("(" + signatureParameters + ")" + overloads, true).withTypeText(documentation.returnType());
                 }
                 result.addElement(item);
               }

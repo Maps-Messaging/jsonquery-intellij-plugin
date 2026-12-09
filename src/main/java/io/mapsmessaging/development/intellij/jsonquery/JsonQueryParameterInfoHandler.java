@@ -79,13 +79,4 @@ public final class JsonQueryParameterInfoHandler implements ParameterInfoHandler
         false, false, context.getDefaultParameterColor());
   }
 
-  @Override
-  public @NotNull String getParameterCloseChars() {
-    return ",)";
-  }
-
-  @Override
-  public boolean tracksParameterIndex() {
-    return true;
-  }
 }
