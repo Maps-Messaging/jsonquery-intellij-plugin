@@ -4,6 +4,7 @@
   <vendor url="https://mapsmessaging.io">MapsMessaging B.V.</vendor>
   <description><![CDATA[Language support for MapsMessaging JsonQuery expressions.]]></description>
   <depends>com.intellij.modules.platform</depends>
+  <depends optional="true" config-file="jsonquery-yaml.xml">org.jetbrains.plugins.yaml</depends>
   <extensions defaultExtensionNs="com.intellij">
     <fileType name="JsonQuery" language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryFileType" fieldName="INSTANCE" extensions="jqry"/>
     <lang.parserDefinition language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryParserDefinition"/>
@@ -13,6 +14,8 @@
     <completion.contributor language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryCompletion"/>
     <lang.documentationProvider language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryDocumentationProvider"/>
     <codeInsight.parameterInfo language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryParameterInfoHandler"/>
+    <codeInsight.parameterNameHints language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryInlayHints"/>
+    <toolWindow id="JsonQuery" anchor="bottom" factoryClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryPlaygroundFactory"/>
     <lang.formatter language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryFormattingModelBuilder"/>
   </extensions>
 </idea-plugin>

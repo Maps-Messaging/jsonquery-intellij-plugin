@@ -4,7 +4,7 @@ IntelliJ IDEA language support for [MapsMessaging JsonQuery](https://github.com/
 
 ## Status
 
-Initial development. The following editor features are implemented in source and await IntelliJ SDK build and integration verification:
+Initial development. The original editor features have been exercised in an installed IntelliJ plugin. The additional features below still require a full IntelliJ SDK build and integration verification:
 
 - `.jqry` files and syntax highlighting for JsonQuery expressions.
 - Bracket matching.
@@ -13,6 +13,10 @@ Initial development. The following editor features are implemented in source and
 - Parser/compiler-backed syntax and compile-time argument validation with source-ranged function diagnostics.
 - Native Reformat Code integration for spacing, object layout and pipelines.
 - Registered `JsonQuery` language for manual language injection where the IDE's host language supports injection.
+- Unknown-function spelling quick fixes using the library registry (Alt+Enter).
+- Inline parameter name hints, avoiding ambiguous overloads.
+- Automatic language injection for inline digital twin JsonQuery projections (optional YAML integration).
+- JsonQuery playground for local execution and sample JSON / JSON Schema property completion.
 
 ## Example
 
@@ -34,9 +38,38 @@ gradle runIde
 gradle buildPlugin
 ```
 
-Install the generated ZIP from `build/distributions` using Settings > Plugins > Install Plugin from Disk. A Gradle wrapper is not included in this initial source delivery.
+Install the generated ZIP from `build/distributions` using Settings > Plugins > Install Plugin from Disk. To generate the Gradle wrapper locally with a compatible Gradle 9.x release, run:
 
-Create a `.jqry` file and use Code > Reformat Code (Ctrl+Alt+L on the default Windows/Linux keymap). For embedded Java, JSON or YAML expressions, use IntelliJ's Inject Language or Reference intention and select JsonQuery when available. Automatic injection into digital twin-specific configuration keys is not implemented yet.
+```powershell
+gradle wrapper --gradle-version 9.2.1
+.\gradlew.bat wrapper --gradle-version 9.2.1
+.\gradlew.bat --refresh-dependencies clean test buildPlugin
+```
+
+The generated scripts, wrapper JAR and wrapper properties must be retained together.
+
+Create a `.jqry` file and use Code > Reformat Code (Ctrl+Alt+L on the default Windows/Linux keymap). For embedded Java, JSON or YAML expressions, use IntelliJ's Inject Language or Reference intention and select JsonQuery when available.
+
+## Digital twin YAML injection
+
+When the YAML plugin is enabled, inline projection expressions are automatically injected under `DigitalTwinManager` when the sibling `type` is `jsonquery`:
+
+```yaml
+DigitalTwinManager:
+  configurations:
+    - sources:
+        - projection:
+            type: jsonquery
+            query: 'sqrt(.x * .x + .y * .y)'
+```
+
+`queryFile` and unrelated YAML values are never injected by this feature.
+
+## Playground and input field completion
+
+Open the JsonQuery tool window. Supply sample JSON, optionally an input JSON Schema, and a JsonQuery expression. **Run query** compiles and executes the expression locally on a background thread and shows formatted JSON and elapsed compilation/execution time. No messaging server is required.
+
+**Use input/schema for completion** sets an explicit, project-local, in-memory input context. Ctrl+Space suggests simple property paths from samples and schema properties, array items, combinations and local JSON Pointer references. This is input-context completion, not JSON Schema validation. External references are not fetched, and completion after pipes is not attempted because pipeline stages may change the input shape.
 
 ## Architecture
 
@@ -44,10 +77,10 @@ The IDE lexer and recoverable delimiter tree are for editing; the existing JsonQ
 
 ## Planned work
 
-- Verify the build and test the plugin in an actual IDE.
-- Automatic language injection for digital twin configuration expressions.
-- Query execution against sample JSON and sample-data field completion.
-- Plugin verification and distribution packaging.
+- Run the full Gradle test suite and verify the additional features in an actual IDE.
+- Generate and retain the Gradle wrapper.
+- Run `gradle verifyPlugin` against the configured IntelliJ target.
+- Argument-level diagnostics and Marketplace distribution are deferred.
 
 ## License
 

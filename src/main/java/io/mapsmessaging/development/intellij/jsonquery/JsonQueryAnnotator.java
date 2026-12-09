@@ -6,6 +6,7 @@
 
 package io.mapsmessaging.development.intellij.jsonquery;
 
+import com.intellij.lang.annotation.AnnotationBuilder;
 import com.intellij.lang.annotation.AnnotationHolder;
 import com.intellij.lang.annotation.ExternalAnnotator;
 import com.intellij.lang.annotation.HighlightSeverity;
@@ -62,7 +63,16 @@ public final class JsonQueryAnnotator extends ExternalAnnotator<String, JsonQuer
     } else if (diagnostic.start() == length) {
       holder.newAnnotation(HighlightSeverity.ERROR, message).range(new TextRange(length, length)).afterEndOfLine().create();
     } else {
-      holder.newAnnotation(HighlightSeverity.ERROR, message).range(new TextRange(diagnostic.start(), diagnostic.end())).create();
+      TextRange range = new TextRange(diagnostic.start(), diagnostic.end());
+      AnnotationBuilder annotation = holder.newAnnotation(HighlightSeverity.ERROR, message).range(range);
+      String name = diagnostic.source().substring(diagnostic.start(), diagnostic.end());
+      if (message.equals("Unknown function \"" + name + "\"")) {
+        String replacement = JsonQuerySpelling.suggest(name, JsonQueryRuntime.names());
+        if (replacement != null) {
+          annotation = annotation.withFix(new JsonQueryReplaceFunctionFix(range, name, replacement));
+        }
+      }
+      annotation.create();
     }
   }
 

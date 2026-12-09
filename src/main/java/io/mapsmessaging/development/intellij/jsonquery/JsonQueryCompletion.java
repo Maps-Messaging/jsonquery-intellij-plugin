@@ -29,7 +29,18 @@ public final class JsonQueryCompletion extends CompletionContributor {
               @NotNull ProcessingContext context,
               @NotNull CompletionResultSet result) {
             IElementType token = parameters.getPosition().getNode().getElementType();
-            if (token == type(PROPERTY) || token == type(STRING)) return;
+            if (token == type(STRING)) return;
+            JsonQueryPropertyPath.Path path = JsonQueryPropertyPath.pathAt(
+                parameters.getOriginalFile().getText(), parameters.getOffset());
+            if (path != null) {
+              JsonQueryPropertyContext propertyContext = parameters.getOriginalFile().getProject().getService(JsonQueryPropertyContext.class);
+              CompletionResultSet properties = result.withPrefixMatcher(path.prefix());
+              for (String property : propertyContext.fields(path.parents())) {
+                properties.addElement(LookupElementBuilder.create(property).withTypeText("Input field"));
+              }
+              return;
+            }
+            if (token == type(PROPERTY)) return;
             for (String name : JsonQueryRuntime.names()) {
               if (name.matches("[A-Za-z_$][A-Za-z0-9_$]*")) {
                 FunctionDocumentation documentation = JsonQueryRuntime.documentation(name);

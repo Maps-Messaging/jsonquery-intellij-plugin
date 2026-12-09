@@ -24,6 +24,7 @@ dependencies {
     implementation("io.mapsmessaging:jms_selector_parser:2.2.0-SNAPSHOT")
     intellijPlatform {
         intellijIdea(platformVersion)
+        bundledPlugin("org.jetbrains.plugins.yaml")
         testFramework(org.jetbrains.intellij.platform.gradle.TestFrameworkType.Platform)
     }
     testImplementation("junit:junit:4.13.2")
