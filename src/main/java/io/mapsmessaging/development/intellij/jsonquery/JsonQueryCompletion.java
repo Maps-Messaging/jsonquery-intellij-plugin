@@ -11,6 +11,7 @@ import com.intellij.codeInsight.lookup.LookupElementBuilder;
 import com.intellij.patterns.PlatformPatterns;
 import com.intellij.psi.tree.IElementType;
 import com.intellij.util.ProcessingContext;
+import io.mapsmessaging.jsonquery.functions.FunctionDocumentation;
 import org.jetbrains.annotations.NotNull;
 import static io.mapsmessaging.development.intellij.jsonquery.JsonQueryScanner.Kind.*;
 import static io.mapsmessaging.development.intellij.jsonquery.JsonQueryTypes.type;
@@ -25,7 +26,16 @@ public final class JsonQueryCompletion extends CompletionContributor {
             if (token == type(PROPERTY) || token == type(STRING)) return;
             for (String name : JsonQueryRuntime.names()) {
               if (name.matches("[A-Za-z_$][A-Za-z0-9_$]*")) {
-                result.addElement(LookupElementBuilder.create(name).withTypeText("JsonQuery function"));
+                FunctionDocumentation documentation = JsonQueryRuntime.documentation(name);
+                LookupElementBuilder item = LookupElementBuilder.create(name);
+                if (documentation == null || documentation.signatures().isEmpty()) {
+                  item = item.withTypeText("JsonQuery function");
+                } else {
+                  String parameters = String.join(", ", documentation.signatures().get(0));
+                  String overloads = documentation.signatures().size() > 1 ? " (+" + (documentation.signatures().size() - 1) + " overloads)" : "";
+                  item = item.withTailText("(" + parameters + ")" + overloads, true).withTypeText(documentation.returnType());
+                }
+                result.addElement(item);
               }
             }
           }

@@ -8,6 +8,7 @@ package io.mapsmessaging.development.intellij.jsonquery;
 
 import io.mapsmessaging.jsonquery.JsonQueryCompiler;
 import io.mapsmessaging.jsonquery.functions.FunctionRegistry;
+import io.mapsmessaging.jsonquery.functions.FunctionDocumentation;
 import java.util.Set;
 
 final class JsonQueryRuntime {
@@ -24,5 +25,6 @@ final class JsonQueryRuntime {
     }
   }
   static Set<String> names() { return REGISTRY.asMap().keySet(); }
+  static FunctionDocumentation documentation(String name) { return REGISTRY.getDocumentation(name); }
   static JsonQueryCompiler compiler() { return new JsonQueryCompiler(REGISTRY); }
 }

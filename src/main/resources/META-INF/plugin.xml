@@ -11,6 +11,8 @@
     <lang.braceMatcher language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryBraceMatcher"/>
     <externalAnnotator language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryAnnotator"/>
     <completion.contributor language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryCompletion"/>
+    <lang.documentationProvider language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryDocumentationProvider"/>
+    <codeInsight.parameterInfo language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryParameterInfoHandler"/>
     <lang.formatter language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryFormattingModelBuilder"/>
   </extensions>
 </idea-plugin>

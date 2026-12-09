@@ -11,31 +11,58 @@ import com.intellij.lang.annotation.ExternalAnnotator;
 import com.intellij.lang.annotation.HighlightSeverity;
 import com.intellij.openapi.util.TextRange;
 import com.intellij.psi.PsiFile;
+import io.mapsmessaging.jsonquery.JsonQueryCompileException;
 import io.mapsmessaging.jsonquery.parser.JsonQueryParseException;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public final class JsonQueryAnnotator extends ExternalAnnotator<String, JsonQueryAnnotator.Diagnostic> {
-  record Diagnostic(String source, String message, int offset) {}
+  record Diagnostic(String source, String message, int start, int end) {}
   @Override public @Nullable String collectInformation(@NotNull PsiFile file) { return file.getText(); }
   @Override public @Nullable Diagnostic doAnnotate(String source) {
     if (source == null || source.isBlank()) return null;
     try {
-      JsonQueryRuntime.compiler().compile(source);
+      JsonQueryRuntime.compiler().compileWithDiagnostics(source);
       return null;
+    } catch (JsonQueryCompileException exception) {
+      return new Diagnostic(source, exception.getMessage(), exception.getStartOffset(), exception.getEndOffset());
     } catch (JsonQueryParseException exception) {
-      return new Diagnostic(source, exception.getMessage(), exception.getPosition());
+      return parseDiagnostic(source, exception);
     } catch (IllegalArgumentException exception) {
-      return new Diagnostic(source, exception.getMessage(), -1);
+      return new Diagnostic(source, exception.getMessage(), -1, -1);
     }
+  }
+
+  private static Diagnostic parseDiagnostic(String source, JsonQueryParseException exception) {
+    int position = exception.getPosition();
+    if (position < 0) return new Diagnostic(source, exception.getMessage(), -1, -1);
+    if (position >= source.length()) {
+      return new Diagnostic(source, exception.getMessage(), source.length(), source.length());
+    }
+    int start = 0;
+    while (start < source.length()) {
+      JsonQueryScanner.Token token = JsonQueryScanner.scan(source, start, source.length());
+      if (position < token.end()) {
+        if (token.kind() == JsonQueryScanner.Kind.SPACE) {
+          return new Diagnostic(source, exception.getMessage(), position, position + 1);
+        }
+        return new Diagnostic(source, exception.getMessage(), start, token.end());
+      }
+      start = token.end();
+    }
+    return new Diagnostic(source, exception.getMessage(), position, position + 1);
   }
   @Override public void apply(@NotNull PsiFile file, Diagnostic diagnostic, @NotNull AnnotationHolder holder) {
     if (diagnostic == null || !file.getText().equals(diagnostic.source())) return;
     int length = file.getTextLength();
     if (length == 0) return;
-    int start = diagnostic.offset() < 0 ? 0 : Math.min(diagnostic.offset(), length - 1);
-    int end = diagnostic.offset() < 0 ? length : start + 1;
-    holder.newAnnotation(HighlightSeverity.ERROR, diagnostic.message() == null ? "Invalid JsonQuery expression" : diagnostic.message())
-        .range(new TextRange(start, end)).create();
+    String message = diagnostic.message() == null ? "Invalid JsonQuery expression" : diagnostic.message();
+    if (diagnostic.start() < 0 || diagnostic.end() < diagnostic.start() || diagnostic.end() > length) {
+      holder.newAnnotation(HighlightSeverity.ERROR, message).fileLevel().create();
+    } else if (diagnostic.start() == length) {
+      holder.newAnnotation(HighlightSeverity.ERROR, message).range(new TextRange(length, length)).afterEndOfLine().create();
+    } else {
+      holder.newAnnotation(HighlightSeverity.ERROR, message).range(new TextRange(diagnostic.start(), diagnostic.end())).create();
+    }
   }
 }
