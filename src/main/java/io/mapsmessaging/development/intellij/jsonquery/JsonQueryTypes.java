@@ -17,16 +17,24 @@ final class JsonQueryTypes {
   static final IElementType GROUP = new IElementType("GROUP", JsonQueryLanguage.INSTANCE);
   static final IElementType OBJECT = new IElementType("OBJECT", JsonQueryLanguage.INSTANCE);
   static final IElementType ARRAY = new IElementType("ARRAY", JsonQueryLanguage.INSTANCE);
-  private static final Map<JsonQueryScanner.Kind, IElementType> TYPES = new EnumMap<>(JsonQueryScanner.Kind.class);
+  private static final Map<JsonQueryScanner.Kind, IElementType> TYPES =
+      new EnumMap<>(JsonQueryScanner.Kind.class);
+
   static {
     for (JsonQueryScanner.Kind kind : JsonQueryScanner.Kind.values()) {
-      TYPES.put(kind, switch (kind) {
-        case SPACE -> TokenType.WHITE_SPACE;
-        case BAD -> TokenType.BAD_CHARACTER;
-        default -> new IElementType(kind.name(), JsonQueryLanguage.INSTANCE);
-      });
+      TYPES.put(
+          kind,
+          switch (kind) {
+            case SPACE -> TokenType.WHITE_SPACE;
+            case BAD -> TokenType.BAD_CHARACTER;
+            default -> new IElementType(kind.name(), JsonQueryLanguage.INSTANCE);
+          });
     }
   }
-  static IElementType type(JsonQueryScanner.Kind kind) { return TYPES.get(kind); }
+
+  static IElementType type(JsonQueryScanner.Kind kind) {
+    return TYPES.get(kind);
+  }
+
   private JsonQueryTypes() {}
 }

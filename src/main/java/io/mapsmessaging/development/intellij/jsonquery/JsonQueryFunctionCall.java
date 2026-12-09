@@ -6,14 +6,14 @@
 
 package io.mapsmessaging.development.intellij.jsonquery;
 
+import static io.mapsmessaging.development.intellij.jsonquery.JsonQueryScanner.Kind.*;
+import static io.mapsmessaging.development.intellij.jsonquery.JsonQueryTypes.type;
+
 import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiFile;
 import com.intellij.psi.PsiWhiteSpace;
 import com.intellij.psi.tree.IElementType;
 import org.jetbrains.annotations.Nullable;
-
-import static io.mapsmessaging.development.intellij.jsonquery.JsonQueryScanner.Kind.*;
-import static io.mapsmessaging.development.intellij.jsonquery.JsonQueryTypes.type;
 
 /** Finds function calls in the existing recoverable delimiter tree. */
 final class JsonQueryFunctionCall {

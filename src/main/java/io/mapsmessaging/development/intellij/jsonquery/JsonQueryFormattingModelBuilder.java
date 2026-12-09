@@ -6,27 +6,21 @@
 
 package io.mapsmessaging.development.intellij.jsonquery;
 
+import static io.mapsmessaging.development.intellij.jsonquery.JsonQueryScanner.Kind.*;
+import static io.mapsmessaging.development.intellij.jsonquery.JsonQueryTypes.type;
+
 import com.intellij.formatting.*;
 import com.intellij.lang.ASTNode;
 import com.intellij.psi.TokenType;
 import com.intellij.psi.formatter.common.AbstractBlock;
 import com.intellij.psi.tree.IElementType;
 import io.mapsmessaging.jsonquery.JsonQueryParser;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
-import static io.mapsmessaging.development.intellij.jsonquery.JsonQueryScanner.Kind.*;
-import static io.mapsmessaging.development.intellij.jsonquery.JsonQueryTypes.type;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public final class JsonQueryFormattingModelBuilder implements FormattingModelBuilder {
-  @Override public @NotNull FormattingModel createModel(@NotNull FormattingContext context) {
-    ASTNode root = context.getContainingFile().getNode();
-    boolean valid = isValid(root.getText());
-    return FormattingModelProvider.createFormattingModelForPsiFile(context.getContainingFile(),
-        new QueryBlock(root, null, valid), context.getCodeStyleSettings());
-  }
-
   private static boolean isValid(String text) {
     try {
       JsonQueryParser.parse(text);
@@ -34,6 +28,13 @@ public final class JsonQueryFormattingModelBuilder implements FormattingModelBui
     } catch (RuntimeException exception) {
       return false;
     }
+  }
+
+  @Override public @NotNull FormattingModel createModel(@NotNull FormattingContext context) {
+    ASTNode root = context.getContainingFile().getNode();
+    boolean valid = isValid(root.getText());
+    return FormattingModelProvider.createFormattingModelForPsiFile(context.getContainingFile(),
+        new QueryBlock(root, null, valid), context.getCodeStyleSettings());
   }
 
   private static final class QueryBlock extends AbstractBlock {
@@ -44,6 +45,18 @@ public final class JsonQueryFormattingModelBuilder implements FormattingModelBui
       this.parent = parent;
       this.valid = valid;
     }
+
+    private static boolean isOpening(IElementType type) {
+      return type == type(LPAREN) || type == type(LBRACKET) || type == type(LBRACE);
+    }
+
+    private static boolean isClosing(IElementType type) {
+      return type == type(RPAREN) || type == type(RBRACKET) || type == type(RBRACE);
+    }
+
+    private static Spacing spaces(int count) { return Spacing.createSpacing(count, count, 0, false, 0); }
+
+    private static Spacing newline() { return Spacing.createSpacing(0, 0, 1, false, 0); }
 
     @Override protected @NotNull List<Block> buildChildren() {
       List<Block> children = new ArrayList<>();
@@ -103,14 +116,5 @@ public final class JsonQueryFormattingModelBuilder implements FormattingModelBui
       if (at == type(OPERATOR) || bt == type(OPERATOR)) return spaces(1);
       return Spacing.getReadOnlySpacing();
     }
-
-    private static boolean isOpening(IElementType type) {
-      return type == type(LPAREN) || type == type(LBRACKET) || type == type(LBRACE);
-    }
-    private static boolean isClosing(IElementType type) {
-      return type == type(RPAREN) || type == type(RBRACKET) || type == type(RBRACE);
-    }
-    private static Spacing spaces(int count) { return Spacing.createSpacing(count, count, 0, false, 0); }
-    private static Spacing newline() { return Spacing.createSpacing(0, 0, 1, false, 0); }
   }
 }

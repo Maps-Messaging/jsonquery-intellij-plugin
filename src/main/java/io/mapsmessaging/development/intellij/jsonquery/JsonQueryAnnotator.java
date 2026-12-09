@@ -17,22 +17,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public final class JsonQueryAnnotator extends ExternalAnnotator<String, JsonQueryAnnotator.Diagnostic> {
-  record Diagnostic(String source, String message, int start, int end) {}
-  @Override public @Nullable String collectInformation(@NotNull PsiFile file) { return file.getText(); }
-  @Override public @Nullable Diagnostic doAnnotate(String source) {
-    if (source == null || source.isBlank()) return null;
-    try {
-      JsonQueryRuntime.compiler().compileWithDiagnostics(source);
-      return null;
-    } catch (JsonQueryCompileException exception) {
-      return new Diagnostic(source, exception.getMessage(), exception.getStartOffset(), exception.getEndOffset());
-    } catch (JsonQueryParseException exception) {
-      return parseDiagnostic(source, exception);
-    } catch (IllegalArgumentException exception) {
-      return new Diagnostic(source, exception.getMessage(), -1, -1);
-    }
-  }
-
   private static Diagnostic parseDiagnostic(String source, JsonQueryParseException exception) {
     int position = exception.getPosition();
     if (position < 0) return new Diagnostic(source, exception.getMessage(), -1, -1);
@@ -52,6 +36,22 @@ public final class JsonQueryAnnotator extends ExternalAnnotator<String, JsonQuer
     }
     return new Diagnostic(source, exception.getMessage(), position, position + 1);
   }
+
+  @Override public @Nullable String collectInformation(@NotNull PsiFile file) { return file.getText(); }
+  @Override public @Nullable Diagnostic doAnnotate(String source) {
+    if (source == null || source.isBlank()) return null;
+    try {
+      JsonQueryRuntime.compiler().compileWithDiagnostics(source);
+      return null;
+    } catch (JsonQueryCompileException exception) {
+      return new Diagnostic(source, exception.getMessage(), exception.getStartOffset(), exception.getEndOffset());
+    } catch (JsonQueryParseException exception) {
+      return parseDiagnostic(source, exception);
+    } catch (IllegalArgumentException exception) {
+      return new Diagnostic(source, exception.getMessage(), -1, -1);
+    }
+  }
+
   @Override public void apply(@NotNull PsiFile file, Diagnostic diagnostic, @NotNull AnnotationHolder holder) {
     if (diagnostic == null || !file.getText().equals(diagnostic.source())) return;
     int length = file.getTextLength();
@@ -65,4 +65,6 @@ public final class JsonQueryAnnotator extends ExternalAnnotator<String, JsonQuer
       holder.newAnnotation(HighlightSeverity.ERROR, message).range(new TextRange(diagnostic.start(), diagnostic.end())).create();
     }
   }
+
+  record Diagnostic(String source, String message, int start, int end) {}
 }

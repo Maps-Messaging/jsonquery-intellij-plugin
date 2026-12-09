@@ -6,6 +6,9 @@
 
 package io.mapsmessaging.development.intellij.jsonquery;
 
+import static io.mapsmessaging.development.intellij.jsonquery.JsonQueryScanner.Kind.*;
+import static io.mapsmessaging.development.intellij.jsonquery.JsonQueryTypes.type;
+
 import com.intellij.codeInsight.completion.*;
 import com.intellij.codeInsight.lookup.LookupElementBuilder;
 import com.intellij.patterns.PlatformPatterns;
@@ -13,15 +16,18 @@ import com.intellij.psi.tree.IElementType;
 import com.intellij.util.ProcessingContext;
 import io.mapsmessaging.jsonquery.functions.FunctionDocumentation;
 import org.jetbrains.annotations.NotNull;
-import static io.mapsmessaging.development.intellij.jsonquery.JsonQueryScanner.Kind.*;
-import static io.mapsmessaging.development.intellij.jsonquery.JsonQueryTypes.type;
 
 public final class JsonQueryCompletion extends CompletionContributor {
   public JsonQueryCompletion() {
-    extend(CompletionType.BASIC, PlatformPatterns.psiElement().withLanguage(JsonQueryLanguage.INSTANCE),
+    extend(
+        CompletionType.BASIC,
+        PlatformPatterns.psiElement().withLanguage(JsonQueryLanguage.INSTANCE),
         new CompletionProvider<CompletionParameters>() {
-          @Override protected void addCompletions(@NotNull CompletionParameters parameters,
-              @NotNull ProcessingContext context, @NotNull CompletionResultSet result) {
+          @Override
+          protected void addCompletions(
+              @NotNull CompletionParameters parameters,
+              @NotNull ProcessingContext context,
+              @NotNull CompletionResultSet result) {
             IElementType token = parameters.getPosition().getNode().getElementType();
             if (token == type(PROPERTY) || token == type(STRING)) return;
             for (String name : JsonQueryRuntime.names()) {
@@ -32,8 +38,13 @@ public final class JsonQueryCompletion extends CompletionContributor {
                   item = item.withTypeText("JsonQuery function");
                 } else {
                   String signatureParameters = String.join(", ", documentation.signatures().get(0));
-                  String overloads = documentation.signatures().size() > 1 ? " (+" + (documentation.signatures().size() - 1) + " overloads)" : "";
-                  item = item.withTailText("(" + signatureParameters + ")" + overloads, true).withTypeText(documentation.returnType());
+                  String overloads =
+                      documentation.signatures().size() > 1
+                          ? " (+" + (documentation.signatures().size() - 1) + " overloads)"
+                          : "";
+                  item =
+                      item.withTailText("(" + signatureParameters + ")" + overloads, true)
+                          .withTypeText(documentation.returnType());
                 }
                 result.addElement(item);
               }

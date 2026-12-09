@@ -19,9 +19,36 @@ import org.jetbrains.annotations.Nullable;
 /** Native Quick Documentation and hover information for JsonQuery function calls. */
 public final class JsonQueryDocumentationProvider extends AbstractDocumentationProvider {
 
+  static @Nullable String documentationHtml(String name) {
+    FunctionDocumentation documentation = JsonQueryRuntime.documentation(name);
+    if (documentation == null) return null;
+    StringBuilder html = new StringBuilder("<div class='definition'><pre>");
+    for (List<String> parameters : documentation.signatures()) {
+      html.append(escape(documentation.signature(name, parameters))).append("\n");
+    }
+    html.append("</pre></div><div class='content'><p>")
+        .append(escape(documentation.category()))
+        .append("</p><p>")
+        .append(escape(documentation.description()))
+        .append("</p>");
+    if (!documentation.example().isEmpty()) {
+      html.append("<p><b>Example</b></p><pre>")
+          .append(escape(documentation.example()))
+          .append("</pre>");
+    }
+    return html.append("</div>").toString();
+  }
+
+  private static String escape(String value) {
+    return StringUtil.escapeXmlEntities(value);
+  }
+
   @Override
-  public @Nullable PsiElement getCustomDocumentationElement(@NotNull Editor editor, @NotNull PsiFile file,
-      @Nullable PsiElement context, int targetOffset) {
+  public @Nullable PsiElement getCustomDocumentationElement(
+      @NotNull Editor editor,
+      @NotNull PsiFile file,
+      @Nullable PsiElement context,
+      int targetOffset) {
     return JsonQueryFunctionCall.atOffset(file, targetOffset);
   }
 
@@ -33,32 +60,13 @@ public final class JsonQueryDocumentationProvider extends AbstractDocumentationP
   }
 
   @Override
-  public @Nullable String generateHoverDoc(PsiElement element, @Nullable PsiElement originalElement) {
+  public @Nullable String generateHoverDoc(
+      PsiElement element, @Nullable PsiElement originalElement) {
     return generateDoc(element, originalElement);
   }
 
   @Override
   public @Nullable String getQuickNavigateInfo(PsiElement element, PsiElement originalElement) {
     return generateDoc(element, originalElement);
-  }
-
-  static @Nullable String documentationHtml(String name) {
-    FunctionDocumentation documentation = JsonQueryRuntime.documentation(name);
-    if (documentation == null) return null;
-    StringBuilder html = new StringBuilder("<div class='definition'><pre>");
-    for (List<String> parameters : documentation.signatures()) {
-      html.append(escape(documentation.signature(name, parameters))).append("\n");
-    }
-    html.append("</pre></div><div class='content'><p>")
-        .append(escape(documentation.category())).append("</p><p>")
-        .append(escape(documentation.description())).append("</p>");
-    if (!documentation.example().isEmpty()) {
-      html.append("<p><b>Example</b></p><pre>").append(escape(documentation.example())).append("</pre>");
-    }
-    return html.append("</div>").toString();
-  }
-
-  private static String escape(String value) {
-    return StringUtil.escapeXmlEntities(value);
   }
 }

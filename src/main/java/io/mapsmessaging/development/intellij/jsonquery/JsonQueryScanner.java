@@ -8,10 +8,6 @@ package io.mapsmessaging.development.intellij.jsonquery;
 
 /** Token scanning independent of the IDE. Never evaluates the expression. */
 final class JsonQueryScanner {
-  enum Kind { SPACE, IDENTIFIER, KEYWORD, PROPERTY, STRING, NUMBER, DOT, OPERATOR,
-    LPAREN, RPAREN, LBRACKET, RBRACKET, LBRACE, RBRACE, COMMA, COLON, PIPE, BAD }
-  record Token(Kind kind, int end) {}
-
   private JsonQueryScanner() {}
 
   static Token scan(CharSequence text, int start, int end) {
@@ -73,4 +69,9 @@ final class JsonQueryScanner {
   }
 
   private static boolean digit(char c) { return c >= '0' && c <= '9'; }
+
+  enum Kind { SPACE, IDENTIFIER, KEYWORD, PROPERTY, STRING, NUMBER, DOT, OPERATOR,
+    LPAREN, RPAREN, LBRACKET, RBRACKET, LBRACE, RBRACE, COMMA, COLON, PIPE, BAD }
+
+  record Token(Kind kind, int end) {}
 }

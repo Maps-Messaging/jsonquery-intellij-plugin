@@ -16,15 +16,55 @@ public final class JsonQueryLexer extends LexerBase {
   private int offset;
   private int end;
   private JsonQueryScanner.Token token;
-  @Override public void start(@NotNull CharSequence buffer, int startOffset, int endOffset, int initialState) {
-    this.buffer = buffer; offset = startOffset; end = endOffset; read();
+
+  @Override
+  public void start(
+      @NotNull CharSequence buffer, int startOffset, int endOffset, int initialState) {
+    this.buffer = buffer;
+    offset = startOffset;
+    end = endOffset;
+    read();
   }
-  private void read() { token = offset < end ? JsonQueryScanner.scan(buffer, offset, end) : null; }
-  @Override public int getState() { return 0; }
-  @Override public @Nullable IElementType getTokenType() { return token == null ? null : JsonQueryTypes.type(token.kind()); }
-  @Override public int getTokenStart() { return offset; }
-  @Override public int getTokenEnd() { return token == null ? end : token.end(); }
-  @Override public void advance() { if (token != null) { offset = token.end(); read(); } }
-  @Override public @NotNull CharSequence getBufferSequence() { return buffer; }
-  @Override public int getBufferEnd() { return end; }
+
+  private void read() {
+    token = offset < end ? JsonQueryScanner.scan(buffer, offset, end) : null;
+  }
+
+  @Override
+  public int getState() {
+    return 0;
+  }
+
+  @Override
+  public @Nullable IElementType getTokenType() {
+    return token == null ? null : JsonQueryTypes.type(token.kind());
+  }
+
+  @Override
+  public int getTokenStart() {
+    return offset;
+  }
+
+  @Override
+  public int getTokenEnd() {
+    return token == null ? end : token.end();
+  }
+
+  @Override
+  public void advance() {
+    if (token != null) {
+      offset = token.end();
+      read();
+    }
+  }
+
+  @Override
+  public @NotNull CharSequence getBufferSequence() {
+    return buffer;
+  }
+
+  @Override
+  public int getBufferEnd() {
+    return end;
+  }
 }
