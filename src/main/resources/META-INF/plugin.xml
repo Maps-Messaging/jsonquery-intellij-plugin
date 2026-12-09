@@ -1,0 +1,16 @@
+<idea-plugin>
+  <id>io.mapsmessaging.development.intellij.jsonquery</id>
+  <name>JsonQuery</name>
+  <vendor url="https://mapsmessaging.io">MapsMessaging B.V.</vendor>
+  <description><![CDATA[Language support for MapsMessaging JsonQuery expressions.]]></description>
+  <depends>com.intellij.modules.platform</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <fileType name="JsonQuery" language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryFileType" fieldName="INSTANCE" extensions="jqry"/>
+    <lang.parserDefinition language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryParserDefinition"/>
+    <lang.syntaxHighlighterFactory language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryHighlighterFactory"/>
+    <lang.braceMatcher language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryBraceMatcher"/>
+    <externalAnnotator language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryAnnotator"/>
+    <completion.contributor language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryCompletion"/>
+    <lang.formatter language="JsonQuery" implementationClass="io.mapsmessaging.development.intellij.jsonquery.JsonQueryFormattingModelBuilder"/>
+  </extensions>
+</idea-plugin>
