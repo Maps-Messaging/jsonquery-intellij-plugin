@@ -21,6 +21,7 @@ java { toolchain { languageVersion.set(JavaLanguageVersion.of(21)) } }
 
 dependencies {
     implementation("io.mapsmessaging:JsonQuery:$jsonQueryVersion")
+    implementation("io.mapsmessaging:jms_selector_parser:2.2.0-SNAPSHOT")
     intellijPlatform {
         intellijIdea(platformVersion)
         testFramework(org.jetbrains.intellij.platform.gradle.TestFrameworkType.Platform)
