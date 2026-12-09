@@ -1,0 +1,4 @@
+{
+    latitude: .lat / 10000000,
+    longitude: .lon / 10000000
+}

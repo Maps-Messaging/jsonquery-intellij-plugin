@@ -25,6 +25,7 @@ dependencies {
     intellijPlatform {
         intellijIdea(platformVersion)
         bundledPlugin("org.jetbrains.plugins.yaml")
+        bundledPlugin("com.intellij.mcpServer")
         testFramework(org.jetbrains.intellij.platform.gradle.TestFrameworkType.Platform)
     }
     testImplementation("junit:junit:4.13.2")
@@ -39,4 +40,16 @@ intellijPlatform {
     }
 }
 
-tasks.processResources { from("LICENSE") { into("META-INF") } }
+tasks.processResources {
+    from("LICENSE") { into("META-INF") }
+    from("docs/syntax.md") { into("jsonquery") }
+}
+
+tasks.register<JavaExec>("generateJsonQueryReference") {
+    group = "documentation"
+    description = "Generate the JsonQuery reference from the resolved function registry."
+    dependsOn(tasks.named("classes"))
+    classpath = sourceSets.main.get().runtimeClasspath
+    mainClass.set("io.mapsmessaging.development.intellij.jsonquery.JsonQueryAiReference")
+    args(layout.projectDirectory.dir("docs").asFile.absolutePath)
+}

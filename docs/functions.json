@@ -1,0 +1,1191 @@
+{
+  "functions": [
+    {
+      "name": "abs",
+      "documented": true,
+      "category": "Math",
+      "description": "Absolute value of the input or supplied number.",
+      "returnType": "number",
+      "signatures": [
+        {
+          "text": "abs() : number",
+          "parameters": []
+        },
+        {
+          "text": "abs(value: number) : number",
+          "parameters": [
+            "value: number"
+          ]
+        }
+      ],
+      "example": "abs(.value)"
+    },
+    {
+      "name": "add",
+      "documented": true,
+      "category": "Math",
+      "description": "Adds numbers or concatenates values if either is a string; returns null if either is null.",
+      "returnType": "number or string",
+      "signatures": [
+        {
+          "text": "add(a: expression, b: expression) : number or string",
+          "parameters": [
+            "a: expression",
+            "b: expression"
+          ]
+        }
+      ],
+      "example": "add(.x, .y)"
+    },
+    {
+      "name": "and",
+      "documented": true,
+      "category": "Logic",
+      "description": "True when all supplied expressions are truthy.",
+      "returnType": "boolean",
+      "signatures": [
+        {
+          "text": "and(values...: expression) : boolean",
+          "parameters": [
+            "values...: expression"
+          ]
+        }
+      ],
+      "example": "and(.enabled, .healthy)"
+    },
+    {
+      "name": "array",
+      "documented": true,
+      "category": "Collections",
+      "description": "Builds an array from evaluated expressions.",
+      "returnType": "array",
+      "signatures": [
+        {
+          "text": "array(values...: expression) : array",
+          "parameters": [
+            "values...: expression"
+          ]
+        }
+      ],
+      "example": "array(.x, .y)"
+    },
+    {
+      "name": "atan2",
+      "documented": true,
+      "category": "Math",
+      "description": "Returns an angle in radians in [-pi, pi] using the signs of both finite numeric coordinates. Invalid inputs return null.",
+      "returnType": "number",
+      "signatures": [
+        {
+          "text": "atan2(y: number, x: number) : number",
+          "parameters": [
+            "y: number",
+            "x: number"
+          ]
+        }
+      ],
+      "example": "atan2(.east, .north)"
+    },
+    {
+      "name": "average",
+      "documented": true,
+      "category": "Math",
+      "description": "Returns the mean of the input numeric array.",
+      "returnType": "number",
+      "signatures": [
+        {
+          "text": "average() : number",
+          "parameters": []
+        }
+      ],
+      "example": "average()"
+    },
+    {
+      "name": "bitAnd",
+      "documented": true,
+      "category": "Bitwise",
+      "description": "Bitwise AND of exact signed 64-bit integers or decimal integer strings.",
+      "returnType": "integer",
+      "signatures": [
+        {
+          "text": "bitAnd(a: integer or string, b: integer or string) : integer",
+          "parameters": [
+            "a: integer or string",
+            "b: integer or string"
+          ]
+        }
+      ],
+      "example": "bitAnd(.enabled, .mask)"
+    },
+    {
+      "name": "bitNot",
+      "documented": true,
+      "category": "Bitwise",
+      "description": "Two's-complement bitwise NOT of an exact signed 64-bit integer.",
+      "returnType": "integer",
+      "signatures": [
+        {
+          "text": "bitNot(value: integer or string) : integer",
+          "parameters": [
+            "value: integer or string"
+          ]
+        }
+      ],
+      "example": "bitNot(.healthy)"
+    },
+    {
+      "name": "bitOr",
+      "documented": true,
+      "category": "Bitwise",
+      "description": "Bitwise OR of exact signed 64-bit integers or decimal integer strings.",
+      "returnType": "integer",
+      "signatures": [
+        {
+          "text": "bitOr(a: integer or string, b: integer or string) : integer",
+          "parameters": [
+            "a: integer or string",
+            "b: integer or string"
+          ]
+        }
+      ],
+      "example": "bitOr(.enabled, .mask)"
+    },
+    {
+      "name": "divide",
+      "documented": true,
+      "category": "Math",
+      "description": "Divides the first number by the second.",
+      "returnType": "number",
+      "signatures": [
+        {
+          "text": "divide(a: number, b: number) : number",
+          "parameters": [
+            "a: number",
+            "b: number"
+          ]
+        }
+      ],
+      "example": "divide(.distance, .time)"
+    },
+    {
+      "name": "duration",
+      "documented": true,
+      "category": "Time",
+      "description": "Formats a number of seconds as an ISO 8601 duration, with exact nanosecond precision.",
+      "returnType": "string",
+      "signatures": [
+        {
+          "text": "duration(seconds: number) : string",
+          "parameters": [
+            "seconds: number"
+          ]
+        }
+      ],
+      "example": "duration(.remainingSeconds)"
+    },
+    {
+      "name": "epoch_to_iso",
+      "documented": true,
+      "category": "Time",
+      "description": "Converts epoch seconds or milliseconds to an ISO 8601 UTC string. Absolute values below 10^12 are treated as seconds.",
+      "returnType": "string",
+      "signatures": [
+        {
+          "text": "epoch_to_iso(value: number or string) : string",
+          "parameters": [
+            "value: number or string"
+          ]
+        }
+      ],
+      "example": "epoch_to_iso(.timestamp)"
+    },
+    {
+      "name": "eq",
+      "documented": true,
+      "category": "Logic",
+      "description": "Tests equality of two values.",
+      "returnType": "boolean",
+      "signatures": [
+        {
+          "text": "eq(a: expression, b: expression) : boolean",
+          "parameters": [
+            "a: expression",
+            "b: expression"
+          ]
+        }
+      ],
+      "example": "eq(.x, .y)"
+    },
+    {
+      "name": "exists",
+      "documented": true,
+      "category": "Logic",
+      "description": "Tests whether a literal property path exists (including a null leaf), or whether another expression resolves to a non-null value.",
+      "returnType": "boolean",
+      "signatures": [
+        {
+          "text": "exists(expr: expression) : boolean",
+          "parameters": [
+            "expr: expression"
+          ]
+        }
+      ],
+      "example": "exists(.name)"
+    },
+    {
+      "name": "filter",
+      "documented": true,
+      "category": "Collections",
+      "description": "Keeps array elements for which the predicate is truthy.",
+      "returnType": "array",
+      "signatures": [
+        {
+          "text": "filter(predicate: expression) : array",
+          "parameters": [
+            "predicate: expression"
+          ]
+        }
+      ],
+      "example": "filter(.age >= 21)"
+    },
+    {
+      "name": "flatten",
+      "documented": true,
+      "category": "Collections",
+      "description": "Flattens an input array.",
+      "returnType": "array",
+      "signatures": [
+        {
+          "text": "flatten() : array",
+          "parameters": []
+        }
+      ],
+      "example": "flatten()"
+    },
+    {
+      "name": "floor",
+      "documented": true,
+      "category": "Math",
+      "description": "Rounds a finite number toward negative infinity. Invalid inputs return null.",
+      "returnType": "number",
+      "signatures": [
+        {
+          "text": "floor(value: number) : number",
+          "parameters": [
+            "value: number"
+          ]
+        }
+      ],
+      "example": "floor(.value)"
+    },
+    {
+      "name": "geohash",
+      "documented": true,
+      "category": "Geospatial",
+      "description": "Encodes latitude [-90, 90] and longitude [-180, 180] in decimal degrees using standard base32 and precision 1–12 characters.",
+      "returnType": "string",
+      "signatures": [
+        {
+          "text": "geohash(lat: number, lon: number, precision: integer) : string",
+          "parameters": [
+            "lat: number",
+            "lon: number",
+            "precision: integer"
+          ]
+        }
+      ],
+      "example": "geohash(.latitude, .longitude, 8)"
+    },
+    {
+      "name": "get",
+      "documented": true,
+      "category": "Collections",
+      "description": "Reads a path from the input using property names or integer array indices.",
+      "returnType": "JSON",
+      "signatures": [
+        {
+          "text": "get(segments...: string or integer) : JSON",
+          "parameters": [
+            "segments...: string or integer"
+          ]
+        }
+      ],
+      "example": "get(\"position\", \"latitude\")"
+    },
+    {
+      "name": "groupBy",
+      "documented": true,
+      "category": "Collections",
+      "description": "Groups input array elements by the evaluated key.",
+      "returnType": "object",
+      "signatures": [
+        {
+          "text": "groupBy(keySelector: expression) : object",
+          "parameters": [
+            "keySelector: expression"
+          ]
+        }
+      ],
+      "example": "groupBy(.type)"
+    },
+    {
+      "name": "gt",
+      "documented": true,
+      "category": "Logic",
+      "description": "Tests whether the first value is greater than the second.",
+      "returnType": "boolean",
+      "signatures": [
+        {
+          "text": "gt(a: expression, b: expression) : boolean",
+          "parameters": [
+            "a: expression",
+            "b: expression"
+          ]
+        }
+      ],
+      "example": "gt(.x, .y)"
+    },
+    {
+      "name": "gte",
+      "documented": true,
+      "category": "Logic",
+      "description": "Tests whether the first value is greater than or equal to the second.",
+      "returnType": "boolean",
+      "signatures": [
+        {
+          "text": "gte(a: expression, b: expression) : boolean",
+          "parameters": [
+            "a: expression",
+            "b: expression"
+          ]
+        }
+      ],
+      "example": "gte(.x, .y)"
+    },
+    {
+      "name": "if",
+      "documented": true,
+      "category": "Logic",
+      "description": "Evaluates the selected branch according to the condition.",
+      "returnType": "JSON",
+      "signatures": [
+        {
+          "text": "if(condition: expression, thenExpr: expression, elseExpr: expression) : JSON",
+          "parameters": [
+            "condition: expression",
+            "thenExpr: expression",
+            "elseExpr: expression"
+          ]
+        }
+      ],
+      "example": "if(.enabled, .value, null)"
+    },
+    {
+      "name": "in",
+      "documented": true,
+      "category": "Logic",
+      "description": "Tests membership in an array.",
+      "returnType": "boolean",
+      "signatures": [
+        {
+          "text": "in(value: expression, array: expression) : boolean",
+          "parameters": [
+            "value: expression",
+            "array: expression"
+          ]
+        }
+      ],
+      "example": ".id in [1, 2]"
+    },
+    {
+      "name": "join",
+      "documented": true,
+      "category": "Text",
+      "description": "Joins input array elements into a string using an optional separator.",
+      "returnType": "string",
+      "signatures": [
+        {
+          "text": "join() : string",
+          "parameters": []
+        },
+        {
+          "text": "join(separator: string) : string",
+          "parameters": [
+            "separator: string"
+          ]
+        }
+      ],
+      "example": "join(\",\")"
+    },
+    {
+      "name": "keyBy",
+      "documented": true,
+      "category": "Collections",
+      "description": "Indexes input array elements by the evaluated key.",
+      "returnType": "object",
+      "signatures": [
+        {
+          "text": "keyBy(keySelector: expression) : object",
+          "parameters": [
+            "keySelector: expression"
+          ]
+        }
+      ],
+      "example": "keyBy(.id)"
+    },
+    {
+      "name": "keys",
+      "documented": true,
+      "category": "Collections",
+      "description": "Returns the property names of the input object.",
+      "returnType": "array",
+      "signatures": [
+        {
+          "text": "keys() : array",
+          "parameters": []
+        }
+      ],
+      "example": "keys()"
+    },
+    {
+      "name": "limit",
+      "documented": true,
+      "category": "Collections",
+      "description": "Limits the number of input elements.",
+      "returnType": "array",
+      "signatures": [
+        {
+          "text": "limit(count: number) : array",
+          "parameters": [
+            "count: number"
+          ]
+        }
+      ],
+      "example": "limit(10)"
+    },
+    {
+      "name": "lt",
+      "documented": true,
+      "category": "Logic",
+      "description": "Tests whether the first value is less than the second.",
+      "returnType": "boolean",
+      "signatures": [
+        {
+          "text": "lt(a: expression, b: expression) : boolean",
+          "parameters": [
+            "a: expression",
+            "b: expression"
+          ]
+        }
+      ],
+      "example": "lt(.x, .y)"
+    },
+    {
+      "name": "lte",
+      "documented": true,
+      "category": "Logic",
+      "description": "Tests whether the first value is less than or equal to the second.",
+      "returnType": "boolean",
+      "signatures": [
+        {
+          "text": "lte(a: expression, b: expression) : boolean",
+          "parameters": [
+            "a: expression",
+            "b: expression"
+          ]
+        }
+      ],
+      "example": "lte(.x, .y)"
+    },
+    {
+      "name": "map",
+      "documented": true,
+      "category": "Collections",
+      "description": "Evaluates a query for each array element.",
+      "returnType": "array",
+      "signatures": [
+        {
+          "text": "map(mapper: expression) : array",
+          "parameters": [
+            "mapper: expression"
+          ]
+        }
+      ],
+      "example": "map(.name)"
+    },
+    {
+      "name": "mapKeys",
+      "documented": true,
+      "category": "Collections",
+      "description": "Evaluates the mapper against each key string, retaining only entries with a string result.",
+      "returnType": "object",
+      "signatures": [
+        {
+          "text": "mapKeys(mapper: expression) : object",
+          "parameters": [
+            "mapper: expression"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mapObject",
+      "documented": true,
+      "category": "Collections",
+      "description": "Maps each input {key, value} pair to a replacement pair; entries without a string key are skipped.",
+      "returnType": "object",
+      "signatures": [
+        {
+          "text": "mapObject(mapper: expression) : object",
+          "parameters": [
+            "mapper: expression"
+          ]
+        }
+      ],
+      "example": "mapObject({key: .key, value: .value})"
+    },
+    {
+      "name": "mapValues",
+      "documented": true,
+      "category": "Collections",
+      "description": "Transforms object values using a mapper.",
+      "returnType": "object",
+      "signatures": [
+        {
+          "text": "mapValues(mapper: expression) : object",
+          "parameters": [
+            "mapper: expression"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "match",
+      "documented": true,
+      "category": "Text",
+      "description": "Returns the first regular expression match with capture groups, or null.",
+      "returnType": "object or null",
+      "signatures": [
+        {
+          "text": "match(text: string, pattern: string) : object or null",
+          "parameters": [
+            "text: string",
+            "pattern: string"
+          ]
+        },
+        {
+          "text": "match(text: string, pattern: string, flags: string) : object or null",
+          "parameters": [
+            "text: string",
+            "pattern: string",
+            "flags: string"
+          ]
+        }
+      ],
+      "example": "match(.text, \"[0-9]+\")"
+    },
+    {
+      "name": "matchAll",
+      "documented": true,
+      "category": "Text",
+      "description": "Returns all regular expression matches with capture groups when present.",
+      "returnType": "array",
+      "signatures": [
+        {
+          "text": "matchAll(text: string, pattern: string) : array",
+          "parameters": [
+            "text: string",
+            "pattern: string"
+          ]
+        },
+        {
+          "text": "matchAll(text: string, pattern: string, flags: string) : array",
+          "parameters": [
+            "text: string",
+            "pattern: string",
+            "flags: string"
+          ]
+        }
+      ],
+      "example": "matchAll(.text, \"[0-9]+\")"
+    },
+    {
+      "name": "max",
+      "documented": true,
+      "category": "Math",
+      "description": "Returns the maximum of the input numeric array.",
+      "returnType": "number",
+      "signatures": [
+        {
+          "text": "max() : number",
+          "parameters": []
+        }
+      ],
+      "example": "max()"
+    },
+    {
+      "name": "min",
+      "documented": true,
+      "category": "Math",
+      "description": "Returns the minimum of the input numeric array.",
+      "returnType": "number",
+      "signatures": [
+        {
+          "text": "min() : number",
+          "parameters": []
+        }
+      ],
+      "example": "min()"
+    },
+    {
+      "name": "mod",
+      "documented": true,
+      "category": "Math",
+      "description": "Returns the remainder after division.",
+      "returnType": "number",
+      "signatures": [
+        {
+          "text": "mod(a: number, b: number) : number",
+          "parameters": [
+            "a: number",
+            "b: number"
+          ]
+        }
+      ],
+      "example": "mod(.value, 2)"
+    },
+    {
+      "name": "multiply",
+      "documented": true,
+      "category": "Math",
+      "description": "Multiplies two numbers.",
+      "returnType": "number",
+      "signatures": [
+        {
+          "text": "multiply(a: number, b: number) : number",
+          "parameters": [
+            "a: number",
+            "b: number"
+          ]
+        }
+      ],
+      "example": "multiply(.x, .y)"
+    },
+    {
+      "name": "ne",
+      "documented": true,
+      "category": "Logic",
+      "description": "Tests inequality of two values.",
+      "returnType": "boolean",
+      "signatures": [
+        {
+          "text": "ne(a: expression, b: expression) : boolean",
+          "parameters": [
+            "a: expression",
+            "b: expression"
+          ]
+        }
+      ],
+      "example": "ne(.x, .y)"
+    },
+    {
+      "name": "not",
+      "documented": true,
+      "category": "Logic",
+      "description": "Negates the truth value of an expression.",
+      "returnType": "boolean",
+      "signatures": [
+        {
+          "text": "not(value: expression) : boolean",
+          "parameters": [
+            "value: expression"
+          ]
+        }
+      ],
+      "example": "not(.enabled)"
+    },
+    {
+      "name": "not in",
+      "documented": true,
+      "category": "Logic",
+      "description": "Tests whether a value is absent from an array.",
+      "returnType": "boolean",
+      "signatures": [
+        {
+          "text": "not in(value: expression, array: expression) : boolean",
+          "parameters": [
+            "value: expression",
+            "array: expression"
+          ]
+        }
+      ],
+      "example": ".id not in [1, 2]"
+    },
+    {
+      "name": "number",
+      "documented": true,
+      "category": "Conversion",
+      "description": "Converts the supplied value to a number.",
+      "returnType": "number",
+      "signatures": [
+        {
+          "text": "number(value: expression) : number",
+          "parameters": [
+            "value: expression"
+          ]
+        }
+      ],
+      "example": "number(.value)"
+    },
+    {
+      "name": "object",
+      "documented": true,
+      "category": "Collections",
+      "description": "Builds an object from a mapping of keys to expressions.",
+      "returnType": "object",
+      "signatures": [
+        {
+          "text": "object(fields: object) : object",
+          "parameters": [
+            "fields: object"
+          ]
+        }
+      ],
+      "example": "{name: .name, speed: .speed}"
+    },
+    {
+      "name": "or",
+      "documented": true,
+      "category": "Logic",
+      "description": "True when any supplied expression is truthy.",
+      "returnType": "boolean",
+      "signatures": [
+        {
+          "text": "or(values...: expression) : boolean",
+          "parameters": [
+            "values...: expression"
+          ]
+        }
+      ],
+      "example": "or(.enabled, .healthy)"
+    },
+    {
+      "name": "pick",
+      "documented": true,
+      "category": "Collections",
+      "description": "Selects properties from an input object or each object in an input array.",
+      "returnType": "object or array",
+      "signatures": [
+        {
+          "text": "pick(selectors...: expression) : object or array",
+          "parameters": [
+            "selectors...: expression"
+          ]
+        }
+      ],
+      "example": "pick(\"name\", \"age\")"
+    },
+    {
+      "name": "pipe",
+      "documented": true,
+      "category": "Collections",
+      "description": "Passes each stage's result to the next stage.",
+      "returnType": "JSON",
+      "signatures": [
+        {
+          "text": "pipe(stages...: expression) : JSON",
+          "parameters": [
+            "stages...: expression"
+          ]
+        }
+      ],
+      "example": "map(.age) | max()"
+    },
+    {
+      "name": "pow",
+      "documented": true,
+      "category": "Math",
+      "description": "Raises the first number to the power of the second.",
+      "returnType": "number",
+      "signatures": [
+        {
+          "text": "pow(a: number, b: number) : number",
+          "parameters": [
+            "a: number",
+            "b: number"
+          ]
+        }
+      ],
+      "example": "pow(.x, 2)"
+    },
+    {
+      "name": "prod",
+      "documented": true,
+      "category": "Math",
+      "description": "Multiplies elements of the input numeric array.",
+      "returnType": "number",
+      "signatures": [
+        {
+          "text": "prod() : number",
+          "parameters": []
+        }
+      ],
+      "example": "prod()"
+    },
+    {
+      "name": "regex",
+      "documented": true,
+      "category": "Text",
+      "description": "Tests whether a regular expression finds a match.",
+      "returnType": "boolean",
+      "signatures": [
+        {
+          "text": "regex(text: string, pattern: string) : boolean",
+          "parameters": [
+            "text: string",
+            "pattern: string"
+          ]
+        },
+        {
+          "text": "regex(text: string, pattern: string, flags: string) : boolean",
+          "parameters": [
+            "text: string",
+            "pattern: string",
+            "flags: string"
+          ]
+        }
+      ],
+      "example": "regex(.name, \"^A\")"
+    },
+    {
+      "name": "reverse",
+      "documented": true,
+      "category": "Collections",
+      "description": "Reverses the input array.",
+      "returnType": "array",
+      "signatures": [
+        {
+          "text": "reverse() : array",
+          "parameters": []
+        }
+      ],
+      "example": "reverse()"
+    },
+    {
+      "name": "round",
+      "documented": true,
+      "category": "Math",
+      "description": "Rounds a number with an optional number of decimal digits.",
+      "returnType": "number",
+      "signatures": [
+        {
+          "text": "round(value: number) : number",
+          "parameters": [
+            "value: number"
+          ]
+        },
+        {
+          "text": "round(value: number, digits: number) : number",
+          "parameters": [
+            "value: number",
+            "digits: number"
+          ]
+        }
+      ],
+      "example": "round(.speed, 2)"
+    },
+    {
+      "name": "selector",
+      "documented": true,
+      "category": "Collections",
+      "description": "Filters using a literal JMS selector.",
+      "returnType": "array",
+      "signatures": [
+        {
+          "text": "selector(selector: string) : array",
+          "parameters": [
+            "selector: string"
+          ]
+        }
+      ],
+      "example": "selector(\"age >= 21\")"
+    },
+    {
+      "name": "shiftRight",
+      "documented": true,
+      "category": "Bitwise",
+      "description": "Arithmetic right shift of a signed 64-bit integer, preserving the sign; shift count 0–63.",
+      "returnType": "integer",
+      "signatures": [
+        {
+          "text": "shiftRight(value: integer or string, bits: integer or string) : integer",
+          "parameters": [
+            "value: integer or string",
+            "bits: integer or string"
+          ]
+        }
+      ],
+      "example": "shiftRight(.version, 24)"
+    },
+    {
+      "name": "size",
+      "documented": true,
+      "category": "Collections",
+      "description": "Returns the number of array elements, object properties or string characters; otherwise zero.",
+      "returnType": "number",
+      "signatures": [
+        {
+          "text": "size() : number",
+          "parameters": []
+        }
+      ],
+      "example": "size()"
+    },
+    {
+      "name": "sort",
+      "documented": true,
+      "category": "Collections",
+      "description": "Sorts input array elements, optionally by an expression and direction.",
+      "returnType": "array",
+      "signatures": [
+        {
+          "text": "sort() : array",
+          "parameters": []
+        },
+        {
+          "text": "sort(direction: string) : array",
+          "parameters": [
+            "direction: string"
+          ]
+        },
+        {
+          "text": "sort(selector: expression) : array",
+          "parameters": [
+            "selector: expression"
+          ]
+        },
+        {
+          "text": "sort(selector: expression, direction: string) : array",
+          "parameters": [
+            "selector: expression",
+            "direction: string"
+          ]
+        }
+      ],
+      "example": "sort(.age, \"desc\")"
+    },
+    {
+      "name": "split",
+      "documented": true,
+      "category": "Text",
+      "description": "Splits input or supplied text on whitespace or a literal delimiter.",
+      "returnType": "array",
+      "signatures": [
+        {
+          "text": "split() : array",
+          "parameters": []
+        },
+        {
+          "text": "split(value: string) : array",
+          "parameters": [
+            "value: string"
+          ]
+        },
+        {
+          "text": "split(value: string, delimiter: string) : array",
+          "parameters": [
+            "value: string",
+            "delimiter: string"
+          ]
+        }
+      ],
+      "example": "split(.text, \",\")"
+    },
+    {
+      "name": "sqrt",
+      "documented": true,
+      "category": "Math",
+      "description": "Returns the square root of a finite non-negative number. Invalid inputs return null.",
+      "returnType": "number",
+      "signatures": [
+        {
+          "text": "sqrt(value: number) : number",
+          "parameters": [
+            "value: number"
+          ]
+        }
+      ],
+      "example": "sqrt(.x * .x + .y * .y)"
+    },
+    {
+      "name": "string",
+      "documented": true,
+      "category": "Conversion",
+      "description": "Converts a supplied value to a string.",
+      "returnType": "string",
+      "signatures": [
+        {
+          "text": "string(value: expression) : string",
+          "parameters": [
+            "value: expression"
+          ]
+        }
+      ],
+      "example": "string(.value)"
+    },
+    {
+      "name": "substring",
+      "documented": true,
+      "category": "Text",
+      "description": "Extracts text from a zero-based start index, optionally to an exclusive end index.",
+      "returnType": "string",
+      "signatures": [
+        {
+          "text": "substring(start: number) : string",
+          "parameters": [
+            "start: number"
+          ]
+        },
+        {
+          "text": "substring(value: string, start: number) : string",
+          "parameters": [
+            "value: string",
+            "start: number"
+          ]
+        },
+        {
+          "text": "substring(value: string, start: number, end: number) : string",
+          "parameters": [
+            "value: string",
+            "start: number",
+            "end: number"
+          ]
+        }
+      ],
+      "example": "substring(.name, 0, 3)"
+    },
+    {
+      "name": "subtract",
+      "documented": true,
+      "category": "Math",
+      "description": "Subtracts the second number from the first.",
+      "returnType": "number",
+      "signatures": [
+        {
+          "text": "subtract(a: number, b: number) : number",
+          "parameters": [
+            "a: number",
+            "b: number"
+          ]
+        }
+      ],
+      "example": "subtract(.x, .y)"
+    },
+    {
+      "name": "sum",
+      "documented": true,
+      "category": "Math",
+      "description": "Sums the input numeric array.",
+      "returnType": "number",
+      "signatures": [
+        {
+          "text": "sum() : number",
+          "parameters": []
+        }
+      ],
+      "example": "sum()"
+    },
+    {
+      "name": "toHex",
+      "documented": true,
+      "category": "Conversion",
+      "description": "Lowercase hexadecimal without prefix or padding; negative integers use 16-digit two's complement.",
+      "returnType": "string",
+      "signatures": [
+        {
+          "text": "toHex(value: integer or string) : string",
+          "parameters": [
+            "value: integer or string"
+          ]
+        }
+      ],
+      "example": "toHex(.mask)"
+    },
+    {
+      "name": "trim",
+      "documented": true,
+      "category": "Text",
+      "description": "Removes leading and trailing Java Character.isWhitespace whitespace.",
+      "returnType": "string",
+      "signatures": [
+        {
+          "text": "trim(value: string) : string",
+          "parameters": [
+            "value: string"
+          ]
+        }
+      ],
+      "example": "trim(.name)"
+    },
+    {
+      "name": "uniq",
+      "documented": true,
+      "category": "Collections",
+      "description": "Removes duplicate input array elements.",
+      "returnType": "array",
+      "signatures": [
+        {
+          "text": "uniq() : array",
+          "parameters": []
+        }
+      ],
+      "example": "uniq()"
+    },
+    {
+      "name": "uniqBy",
+      "documented": true,
+      "category": "Collections",
+      "description": "Removes duplicate array entries according to an evaluated key.",
+      "returnType": "array",
+      "signatures": [
+        {
+          "text": "uniqBy(keySelector: expression) : array",
+          "parameters": [
+            "keySelector: expression"
+          ]
+        }
+      ],
+      "example": "uniqBy(.id)"
+    },
+    {
+      "name": "uuidFromName",
+      "documented": true,
+      "category": "Conversion",
+      "description": "Produces a lowercase version-3 UUID from the exact UTF-8 bytes of a string, without a namespace prefix.",
+      "returnType": "string",
+      "signatures": [
+        {
+          "text": "uuidFromName(value: string) : string",
+          "parameters": [
+            "value: string"
+          ]
+        }
+      ],
+      "example": "uuidFromName(.name)"
+    },
+    {
+      "name": "values",
+      "documented": true,
+      "category": "Collections",
+      "description": "Returns values from the input object.",
+      "returnType": "array",
+      "signatures": [
+        {
+          "text": "values() : array",
+          "parameters": []
+        }
+      ],
+      "example": "values()"
+    }
+  ]
+}

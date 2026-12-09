@@ -1,0 +1,4 @@
+{
+    heading: atan2(.east, .north),
+    speed: sqrt(.east * .east + .north * .north)
+}

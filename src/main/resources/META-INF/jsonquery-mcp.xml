@@ -1,0 +1,5 @@
+<idea-plugin>
+  <extensions defaultExtensionNs="com.intellij">
+    <mcpServer.mcpToolsProvider implementation="io.mapsmessaging.development.intellij.jsonquery.JsonQueryMcpToolsProvider"/>
+  </extensions>
+</idea-plugin>
